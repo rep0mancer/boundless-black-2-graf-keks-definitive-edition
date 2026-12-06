@@ -52,10 +52,28 @@ progress { width: 100%; height: .6rem; accent-color: var(--accent); }
 .checksums div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; }
 .checksums dt { color: var(--muted); }
 .checksums dd { margin: 0; color: var(--accent); }
-.features ul { list-style: none; padding: 0; margin: 0; }
-.features li { border-top: 1px solid var(--line); padding: .65rem 0; }
-.features li:last-child { padding-bottom: 0; }
-.features span { display: block; color: var(--muted); font-size: .88rem; }
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/fonts/pixelify-sans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.hero-shot { margin: 0; min-width: 0; border: 1px solid var(--line); background: var(--panel); align-self: start; }
+.screen { display: block; background: #080b0c; }
+.screen img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.hero-shot figcaption, .features { font-family: "Pixelify Sans", system-ui, sans-serif; }
+.hero-shot figcaption { display: grid; padding: .65rem .9rem; border-top: 1px solid var(--line); }
+.hero-shot figcaption strong { color: var(--accent); font-size: 1.15rem; }
+.hero-shot figcaption span { color: var(--muted); font-size: .95rem; }
+.features { grid-column: 1 / -1; margin-top: .5rem; }
+.features h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--accent); }
+.feature-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.feature-card { min-width: 0; background: var(--panel); border: 1px solid var(--line); }
+.feature-copy { padding: .8rem 1rem .95rem; border-top: 1px solid var(--line); }
+.feature-copy h3 { font-size: 1.25rem; line-height: 1.15; margin: 0 0 .35rem; }
+.feature-copy p { margin: 0; color: var(--muted); line-height: 1.35; }
+@media (max-width: 920px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .feature-grid { grid-template-columns: 1fr; } }
 footer { color: var(--muted); font-size: .82rem; }
 @media (max-width: 730px) {
   .layout { grid-template-columns: 1fr; margin-top: 1.4rem; width: calc(100% - 1.5rem); }

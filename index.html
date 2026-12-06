@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apply the Boundless Black 2 Definitive English community patch in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Boundless Black 2 - Graf_Keks Definitive Edition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <p class="version">COMMUNITY EDITION <span>v1.0.9 · ENGLISH</span></p>
+      <h1>Boundless Black 2<span>Graf_Keks Definitive Edition</span></h1>
+      <p class="subtitle">Apply the Definitive patch to your clean English Boundless Black 2 v1.0.9 ROM. The entire process runs on your device.</p>
+      <p class="credits">Thank you, <a href="https://magickappy.github.io/boundless-black-2/">magickappy</a>, for creating Boundless Black 2 and for the work that made this community edition possible. <a href="https://magickappy.github.io/boundless-black-2/credits/">Original project credits</a></p>
+    </header>
+
+    <section class="panel patcher" aria-labelledby="patch-heading">
+      <h2 id="patch-heading">Patch your ROM</h2>
+      <div id="drop-zone" class="picker">
+        <p>Drop your <strong>.nds</strong> file here</p>
+        <label class="button" for="rom-file">Choose ROM</label>
+        <input id="rom-file" type="file" accept=".nds,application/octet-stream" aria-describedby="base-checksum">
+      </div>
+      <p id="status" role="status" aria-live="polite">Select a clean Boundless Black 2 v1.0.9 ROM to start.</p>
+      <p class="base-help">Need the clean v1.0.9 base? <a href="https://magickappy.github.io/boundless-black-2/download/">Open magickappy’s original patcher</a>.</p>
+      <progress id="progress" aria-label="Patching progress" max="100" hidden></progress>
+      <div class="actions">
+        <a id="download" class="button" hidden>Download patched ROM</a>
+        <button id="cancel" class="secondary" type="button" hidden>Cancel</button>
+      </div>
+      <dl class="checksums">
+        <div><dt id="base-checksum">Required source CRC32</dt><dd><code>362B6CC1</code></dd></div>
+        <div><dt>Patched ROM CRC32</dt><dd><code>67DC8C0C</code></dd></div>
+      </dl>
+    </section>
+
+    <section class="panel features" aria-labelledby="features-heading">
+      <h2 id="features-heading">What’s included</h2>
+      <ul>
+        <li><strong>Overworld encounters and catching</strong><span>Visible wild Pokémon and field catching with distinct Ball sprites.</span></li>
+        <li><strong>EV/IV editor and portable PC</strong><span>Edit both stat columns in the party menu and access Move Pokémon via SELECT.</span></li>
+        <li><strong>Dynamic 3D battle backgrounds</strong><span>Animated environments with seasonal and terrain variants.</span></li>
+        <li><strong>96 new moves</strong><span>English move names and descriptions, updated learnsets, and six additional TMs at Shopping Mall Nine.</span></li>
+        <li><strong>Pokémon Center services</strong><span>Change natures, Abilities and regional forms.</span></li>
+        <li><strong>Battle tools</strong><span>STAB and type-effectiveness preview, plus the restored Switch battle style.</span></li>
+      </ul>
+    </section>
+    <footer>Community add-on by Graf_Keks. Thanks to <a href="https://www.pokecommunity.com/threads/437688/">soupercell and the Radical Red team</a> for Radical Red 4.1, the source for the move data.</footer>
+  </main>
+</body>
+</html>

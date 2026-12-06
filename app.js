@@ -55,7 +55,7 @@ function startJob(file) {
           endJob();
           downloadUrl = URL.createObjectURL(data.file);
           download.href = downloadUrl;
-          download.download = 'Boundless Black 2 - Graf_Keks Definitive Edition.nds';
+          download.download = 'Boundless Black 2 - Background_Border_33 Definitive Edition.nds';
           download.hidden = false;
           showStatus('Patch complete. Output CRC32 67DC8C0C verified.', 'success');
           download.focus();

@@ -1,4 +1,4 @@
-# Boundless Black 2 - Graf_Keks Definitive Edition
+# Boundless Black 2 - Background_Border_33 Definitive Edition
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data.
 

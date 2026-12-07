@@ -7,9 +7,9 @@ This static site applies the English Definitive community BPS to the clean Engli
 | File | Expected value |
 | --- | --- |
 | Source ROM CRC32 | `362B6CC1` |
-| Patched ROM CRC32 | `AD3C1924` |
-| Patched ROM SHA-256 | `942848d681dae068acf889920114fbe6a9d7981f50b5a49c4ef51350c09e0d2f` |
-| Bundled patch SHA-256 | `b8b1b54396b065aaa17031b830ab29a1d1e669bb62d2eb9c8cd294198e5ae136` |
+| Patched ROM CRC32 | `AF686E89` |
+| Patched ROM SHA-256 | `1888676f4103d43b24b7dbfaeaf318bb75b6884312a8e12b552f4e3c9968bea0` |
+| Bundled patch SHA-256 | `14724fdf5f0fadfbad2fa3f412396f7abcd7aa4675523fa83765631af0ad42df` |
 
 ## Local preview
 
@@ -21,4 +21,4 @@ Place the site files, including `.nojekyll` and `assets/definitive-v1.0.9.bps`, 
 
 ## Showcase assets
 
-The battle gallery contains nine native 256 × 192 screenshots captured in melonDS from English Definitive builds. The Route 6 river and Route 7 tower images show the updated backdrops. Select a scene to enlarge it and use Previous, Next or the arrow keys to browse. The remaining feature screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.
+The battle gallery contains nine native 256 × 192 screenshots captured in melonDS from English Definitive builds. The Route 6 river and Route 7 tower screenshots show the revised shoreline and ground in live battles. Select a scene to enlarge it and use Previous, Next or the arrow keys to browse. The remaining feature screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.

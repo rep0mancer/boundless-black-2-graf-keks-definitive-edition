@@ -97,3 +97,8 @@ footer { color: var(--muted); font-size: .82rem; }
 .scene-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
 .scene-controls button { min-height: 2.75rem; padding: .4rem .65rem; }
 .scene-controls [data-close] { margin-left: auto; }
+
+.background-update { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
+.background-update h2 { margin-bottom: .4rem; }
+.background-update p { color: var(--muted); margin: .25rem 0 0; }
+#update-clock { display: inline-block; color: var(--accent); font: 700 clamp(1.4rem, 4vw, 2rem)/1.2 ui-monospace, monospace; }

@@ -6,8 +6,9 @@
   <meta name="description" content="Apply the Boundless Black 2 Definitive English community patch in your browser.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Boundless Black 2 - Background_Border_33 Definitive Edition</title>
-  <link rel="stylesheet" href="styles.css?v=ac6506fc">
+  <link rel="stylesheet" href="styles.css?v=background-countdown">
   <script type="module" src="app.js?v=ac6506fc-2"></script>
+  <script defer src="background-countdown.js"></script>
   <script type="module" src="battle-gallery.js?v=ac6506fc"></script>
 </head>
 <body>
@@ -18,6 +19,12 @@
       <p class="subtitle">Apply the Definitive patch to your clean English Boundless Black 2 v1.0.9 ROM. The entire process runs on your device.</p>
       <p class="credits">Thank you, <a href="https://magickappy.github.io/boundless-black-2/">magickappy</a>, for creating Boundless Black 2 and for the work that made this community edition possible. <a href="https://magickappy.github.io/boundless-black-2/credits/">Original project credits</a></p>
     </header>
+
+    <section class="panel background-update" aria-labelledby="update-heading">
+      <h2 id="update-heading">Dynamic 3D battle background fixes</h2>
+      <p id="update-status" hidden>Estimated update in <strong role="timer" aria-live="off" id="update-clock"></strong></p>
+      <p>Estimated target: <time id="update-target" datetime="2026-12-08T00:23:00Z">8 December 2026, 00:23 UTC</time></p>
+    </section>
 
     <section class="panel patcher" aria-labelledby="patch-heading">
       <h2 id="patch-heading">Patch your ROM</h2>

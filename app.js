@@ -40,7 +40,11 @@ function startJob(file) {
   showStatus('Checking source ROM…');
 
   try {
-    worker ??= new Worker(new URL('./patch-worker.js', import.meta.url), { type: 'module' });
+    if (!worker) {
+      const workerUrl = new URL('./patch-worker.js', import.meta.url);
+      workerUrl.search = new URL(import.meta.url).search;
+      worker = new Worker(workerUrl, { type: 'module' });
+    }
     worker.onmessage = ({ data }) => {
       switch (data.kind) {
         case 'progress':
@@ -57,7 +61,7 @@ function startJob(file) {
           download.href = downloadUrl;
           download.download = 'Boundless Black 2 - Background_Border_33 Definitive Edition.nds';
           download.hidden = false;
-          showStatus('Patch complete. Output CRC32 67DC8C0C verified.', 'success');
+          showStatus(`Patch complete. Output CRC32 ${data.crc32} verified.`, 'success');
           download.focus();
           break;
         case 'cancelled':

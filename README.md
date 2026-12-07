@@ -7,8 +7,9 @@ This static site applies the English Definitive community BPS to the clean Engli
 | File | Expected value |
 | --- | --- |
 | Source ROM CRC32 | `362B6CC1` |
-| Patched ROM CRC32 | `67DC8C0C` |
-| Bundled patch SHA-256 | `ed50c3d2681e918a601dc65e685bdab02370082d4282256c2570cca248c3bfb1` |
+| Patched ROM CRC32 | `AC6506FC` |
+| Patched ROM SHA-256 | `85482b740d46ff165ede3f190a9939822c4dceb8a60f700f98d3dd8ff1414341` |
+| Bundled patch SHA-256 | `64dbe02aa2ee430c04f7f3be840682a54c6c0b4cc2626bb7277f9b51d25ff750` |
 
 ## Local preview
 
@@ -20,4 +21,4 @@ Place the site files, including `.nojekyll` and `assets/definitive-v1.0.9.bps`, 
 
 ## Showcase assets
 
-Screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.
+The battle gallery contains nine native 256 × 192 screenshots captured in melonDS from the English release (CRC32 `AC6506FC`). Select a scene to enlarge it and use Previous, Next or the arrow keys to browse. The remaining feature screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.

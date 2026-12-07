@@ -2,8 +2,8 @@ const release = {
   sourceSize: 536870912,
   targetSize: 536870912,
   sourceCrc: 0x362b6cc1,
-  targetCrc: 0x67dc8c0c,
-  patchSha: 'ed50c3d2681e918a601dc65e685bdab02370082d4282256c2570cca248c3bfb1',
+  targetCrc: 0xac6506fc,
+  patchSha: '64dbe02aa2ee430c04f7f3be840682a54c6c0b4cc2626bb7277f9b51d25ff750',
 };
 const blockSize = 4 * 1024 * 1024;
 const outputPrefix = 'bb2-definitive-output-';
@@ -41,13 +41,16 @@ async function checkRom(file, signal) {
   }
   const crc = finishCrc(state);
   if (crc === release.targetCrc) throw new Error('This ROM already has the Definitive patch. Select the clean English v1.0.9 ROM.');
+  if (crc === 0x67dc8c0c) throw new Error('This is an earlier Definitive Edition. Select the clean English v1.0.9 ROM to build the updated edition.');
   if (crc !== release.sourceCrc) {
     throw new Error(`Wrong source ROM (CRC32 ${hex(crc)}). Use clean English Boundless Black 2 v1.0.9 (CRC32 ${hex(release.sourceCrc)}).`);
   }
 }
 
 async function fetchPatch(signal) {
-  const response = await fetch(new URL('./assets/definitive-v1.0.9.bps', self.location.href), { signal });
+  const url = new URL('./assets/definitive-v1.0.9.bps', self.location.href);
+  url.searchParams.set('v', release.patchSha.slice(0, 12));
+  const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('The Definitive patch could not be downloaded. Try again.');
   const bytes = new Uint8Array(await response.arrayBuffer());
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -238,7 +241,7 @@ self.onmessage = async ({ data }) => {
     const file = await output.finish();
     signal.throwIfAborted();
     if (file.size !== release.targetSize) throw new Error('The generated download has the wrong size.');
-    postMessage({ kind: 'ready', file, mode: output.mode });
+    postMessage({ kind: 'ready', file, mode: output.mode, crc32: hex(release.targetCrc) });
   } catch (error) {
     await output?.abort();
     postMessage({ kind: signal.aborted ? 'cancelled' : 'error', text: error.message });

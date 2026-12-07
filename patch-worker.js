@@ -97,6 +97,18 @@ function decodePatch(patch) {
   };
 }
 
+class TemporaryFileError extends Error {}
+
+function memoryOutput() {
+  const chunks = [];
+  return {
+    mode: 'memory',
+    async write(bytes) { chunks.push(bytes.slice()); },
+    async finish() { return new Blob(chunks, { type: 'application/octet-stream' }); },
+    async abort() { chunks.length = 0; },
+  };
+}
+
 async function createOutput() {
   let root, name;
   try {
@@ -115,33 +127,37 @@ async function createOutput() {
     let closed = false;
     function close() {
       if (!closed) {
-        access.close();
         closed = true;
+        access.close();
       }
     }
     return {
       mode: 'storage',
       async write(bytes, offset) {
-        if (access.write(bytes, { at: offset }) !== bytes.length) throw new Error('The browser ran out of space while writing the ROM.');
+        let written;
+        try {
+          written = access.write(bytes, { at: offset });
+        } catch (cause) {
+          throw new TemporaryFileError('Could not write the temporary ROM.', { cause });
+        }
+        if (written !== bytes.length) throw new TemporaryFileError('The temporary ROM write was incomplete.');
       },
       async finish() {
-        close();
-        return entry.getFile();
+        try {
+          close();
+          return await entry.getFile();
+        } catch (cause) {
+          throw new TemporaryFileError('Could not finish the temporary ROM.', { cause });
+        }
       },
       async abort() {
-        close();
+        try { close(); } catch { /* The failed handle may already be closed. */ }
         await root.removeEntry(name).catch(() => {});
       },
     };
   } catch {
     if (root && name) await root.removeEntry(name).catch(() => {});
-    const chunks = [];
-    return {
-      mode: 'memory',
-      async write(bytes) { chunks.push(bytes.slice()); },
-      async finish() { return new Blob(chunks, { type: 'application/octet-stream' }); },
-      async abort() { chunks.length = 0; },
-    };
+    return memoryOutput();
   }
 }
 
@@ -223,6 +239,26 @@ async function applyPatch(source, patch, output, signal) {
   }
 }
 
+async function buildDownload(source, patch, signal) {
+  let output = await createOutput();
+  for (;;) {
+    try {
+      await applyPatch(source, patch, output, signal);
+      const file = await output.finish();
+      signal.throwIfAborted();
+      if (file.size !== release.targetSize) throw new Error('The generated download has the wrong size.');
+      return { file, mode: output.mode };
+    } catch (error) {
+      await output.abort();
+      signal.throwIfAborted();
+      if (output.mode !== 'storage' || !(error instanceof TemporaryFileError)) throw error;
+      // WebKit can grant a file handle and run out of writable space midway through the ROM.
+      postMessage({ kind: 'status', text: 'Temporary storage is unavailable. Reapplying the verified patch in memory…' });
+      output = memoryOutput();
+    }
+  }
+}
+
 self.onmessage = async ({ data }) => {
   if (data.kind === 'cancel') {
     currentJob?.abort();
@@ -231,19 +267,13 @@ self.onmessage = async ({ data }) => {
   if (data.kind !== 'patch' || currentJob) return;
   currentJob = new AbortController();
   const { signal } = currentJob;
-  let output;
   try {
     await checkRom(data.file, signal);
     postMessage({ kind: 'status', text: 'Source CRC32 verified. Downloading the Definitive patch…' });
     const patch = await fetchPatch(signal);
-    output = await createOutput();
-    await applyPatch(data.file, patch, output, signal);
-    const file = await output.finish();
-    signal.throwIfAborted();
-    if (file.size !== release.targetSize) throw new Error('The generated download has the wrong size.');
-    postMessage({ kind: 'ready', file, mode: output.mode, crc32: hex(release.targetCrc) });
+    const { file, mode } = await buildDownload(data.file, patch, signal);
+    postMessage({ kind: 'ready', file, mode, crc32: hex(release.targetCrc) });
   } catch (error) {
-    await output?.abort();
     postMessage({ kind: signal.aborted ? 'cancelled' : 'error', text: error.message });
   } finally {
     currentJob = undefined;

@@ -7,9 +7,11 @@ This static site applies the English Definitive community BPS to the clean Engli
 | File | Expected value |
 | --- | --- |
 | Source ROM CRC32 | `362B6CC1` |
-| Patched ROM CRC32 | `AF686E89` |
-| Patched ROM SHA-256 | `1888676f4103d43b24b7dbfaeaf318bb75b6884312a8e12b552f4e3c9968bea0` |
-| Bundled patch SHA-256 | `14724fdf5f0fadfbad2fa3f412396f7abcd7aa4675523fa83765631af0ad42df` |
+| Patched ROM CRC32 | `477667DD` |
+| Patched ROM SHA-256 | `6e662b43f06d4a652c08a04f1b45486a0343aaf42dce176b2a792a11d4b279cf` |
+| Bundled patch SHA-256 | `584c1b50edb6bed2cfa7ff1eab599b357321625826836b655165a0955cbe11ff` |
+
+Some dynamic scenes still show awkward Pokémon placement or uneven scenery. In the game, set **3D Backdrops** to **Off** in **Options** to use the classic battle backgrounds. Save the game to keep the setting after restarting.
 
 ## Local preview
 
@@ -21,4 +23,4 @@ Place the site files, including `.nojekyll` and `assets/definitive-v1.0.9.bps`, 
 
 ## Showcase assets
 
-The battle gallery contains nine native 256 × 192 screenshots captured in melonDS from English Definitive builds. The Route 6 river and Route 7 tower screenshots show the revised shoreline and ground in live battles. Select a scene to enlarge it and use Previous, Next or the arrow keys to browse. The remaining feature screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.
+The page shows five native 256 × 192 battle screenshots captured in melonDS from English Definitive builds. The Chargestone Cave and Route 6 river screenshots come from the current release with 3D Backdrops enabled. Select a scene to enlarge it and use Previous, Next or the arrow keys to browse. The remaining feature screenshots are from English Definitive and Community QoL emulator tests. The feature section uses [Pixelify Sans](https://github.com/google/fonts/tree/main/ofl/pixelifysans) by Stefie Justprince. The [SIL Open Font License](assets/fonts/pixelify-sans-OFL.txt) is included alongside the font.

@@ -55,15 +55,21 @@ function startJob(file) {
           showStatus(data.text);
           progress.removeAttribute('value');
           break;
-        case 'ready':
+        case 'ready': {
           endJob();
-          downloadUrl = URL.createObjectURL(data.file);
+          // Storage-backed .nds files can arrive without a MIME type. Keep
+          // the suggested name and the underlying file metadata consistent.
+          const rom = new File([data.file], 'Boundless Black 2 - Background_Border_33 Definitive Edition.nds', {
+            type: 'application/octet-stream',
+          });
+          downloadUrl = URL.createObjectURL(rom);
           download.href = downloadUrl;
-          download.download = 'Boundless Black 2 - Background_Border_33 Definitive Edition.nds';
+          download.download = rom.name;
           download.hidden = false;
           showStatus(`Patch complete. Output CRC32 ${data.crc32} verified.`, 'success');
           download.focus();
           break;
+        }
         case 'cancelled':
           endJob();
           showStatus('Cancelled. Choose a ROM to try again.');

@@ -2,7 +2,7 @@
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data. Thanks to [JwowSquared (Radical Red Pokédex)](https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js), [iriv24 (Emerald Imperium)](https://github.com/emeraldimperium/eidex), [the Elite Redux team](https://github.com/ForwardFeed/ER-nextdex), [Buffel Saft (Inclement Emerald)](https://github.com/BuffelSaft/pokeemerald), and [Skeli (Unbound)](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c) for the learnset references.
 
-This static site applies the English Definitive community patch v1.0.10.3 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
+This static site applies the English Definitive community patch v1.0.10.4 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
 
 To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.0.10 ROM. Select that file in the Definitive patcher. Save in-game and back up your save file before switching builds. After patching, restart the game with the updated ROM and choose Continue on the title screen. Avoid loading an old emulator save state. It can show incorrect PP or outdated move data.
 
@@ -10,9 +10,18 @@ To update from an older version, first use [the original patcher](https://magick
 | --- | --- |
 | Source ROM CRC32 | `244B8704` |
 | Source ROM SHA-256 | `0461a6c1d68633d9dbe8fc842134d6373cb6221999abfd9881f084dfb1c0d9fc` |
-| Patched ROM CRC32 | `2B939A50` |
-| Patched ROM SHA-256 | `69489d97f945bd11bc441d6f2f84e41f74be1eb1f7abcd14478531186fe47e4b` |
-| Bundled patch SHA-256 | `804b0f47e69d8fa1f09426659660b730fbaaaf2d09cf73448f84d0b4a70fab81` |
+| Patched ROM CRC32 | `1A050D6D` |
+| Patched ROM SHA-256 | `59337a1aeb7b2c67f97cf460647221e9b984ddb3f86c2e086b73452e65a35b80` |
+| Bundled patch SHA-256 | `c8fe34868b6f6b295c72fafe19ba8d10f776cf50ba4ae7cc30662775c499e901` |
+
+## Community patch v1.0.10.4
+
+This update adds 24 moves and 80 learnset entries across 64 forms. The Definitive Edition now has 142 extra moves. Use the search below to find each Pokémon and its new moves.
+
+- **Zygarde** learns Core Enforcer at level 70 and Nihil Light at level 90. Only Complete and Mega Zygarde can use Nihil Light in battle. It is learned separately.
+- **10% Zygarde** learns Thousand Arrows at level 59. Other forms learn it at level 82.
+
+The other 21 moves include Alluring Voice, Beak Blast, Burn Up, Chilly Reception, Crafty Guard, Double Shock, Draco Barrage, Electrify, Fairy Lock, Flying Press, Glaive Rush, Ion Deluge, Mat Block, Mind Blown, Octolock, Plasma Fists, Pollen Puff, Powder, Spotlight, Stuff Cheeks, Tar Shot.
 
 ## Community patch v1.0.10.3
 
@@ -78,7 +87,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 
 ## GitHub Pages
 
-Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.3.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.4.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Showcase assets
 

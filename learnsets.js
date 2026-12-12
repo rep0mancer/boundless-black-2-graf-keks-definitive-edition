@@ -1,5 +1,6 @@
 // Community release changes only. Each move gives its new level and previous level, if any.
 // Zero means evolution. A missing previous level means the move is new to this learnset.
+// A final 1 marks a change introduced in the latest community release.
 const changes = [
   [16,"Pidgey",[["Wing Attack",16,null]]],
   [27,"Alolan Sandshrew",[["Icicle Spear",32,null]]],
@@ -28,6 +29,7 @@ const changes = [
   [52,"Alolan Meowth",[["Snarl",15,null],["Dark Pulse",36,55]]],
   [53,"Alolan Persian",[["Snarl",15,null],["Dark Pulse",36,69]]],
   [54,"Psyduck",[["Icy Wind",23,null]]],
+  [57,"Primeape",[["Rage Fist",35,64,1]]],
   [59,"Arcanine",[["Flame Wheel",16,null],["Will-O-Wisp",26,null],["Flamethrower",39,null],["Heat Wave",43,null]]],
   [59,"Hisuian Arcanine",[["Rock Slide",32,null]]],
   [60,"Poliwag",[["Water Pulse",23,null]]],
@@ -66,8 +68,10 @@ const changes = [
   [122,"Galarian Mr. Mime",[["Freeze-Dry",35,44]]],
   [127,"Pinsir",[["Bug Bite",16,null]]],
   [127,"Mega Pinsir",[["Bug Bite",16,null]]],
-  [128,"Paldean Tauros (Blaze Breed)",[["Temper Flare",32,null]]],
-  [128,"Paldean Tauros (Aqua Breed)",[["Liquidation",32,null]]],
+  [128,"Tauros",[["Raging Bull",35,null,1]]],
+  [128,"Paldean Tauros (Combat Breed)",[["Raging Bull",35,null,1]]],
+  [128,"Paldean Tauros (Blaze Breed)",[["Temper Flare",32,null],["Raging Bull",35,null,1]]],
+  [128,"Paldean Tauros (Aqua Breed)",[["Liquidation",32,null],["Raging Bull",35,null,1]]],
   [130,"Gyarados",[["Bounce",37,58]]],
   [130,"Mega Gyarados",[["Bounce",37,58]]],
   [136,"Flareon",[["Flame Charge",12,null]]],
@@ -144,6 +148,7 @@ const changes = [
   [287,"Slakoth",[["Covet",15,22]]],
   [288,"Vigoroth",[["Shadow Claw",26,null]]],
   [290,"Nincada",[["Bug Bite",14,null]]],
+  [291,"Ninjask",[["Sonic Slash",54,null,1]]],
   [298,"Azurill",[["Draining Kiss",14,null]]],
   [301,"Delcatty",[["Covet",13,null],["Heal Bell",22,null],["Body Slam",28,null],["Play Rough",36,null]]],
   [303,"Mawile",[["Play Rough",32,49],["Iron Head",36,45]]],
@@ -264,6 +269,8 @@ const changes = [
   [633,"Deino",[["Scale Shot",33,null]]],
   [634,"Zweilous",[["Scale Shot",33,null]]],
   [636,"Larvesta",[["Skitter Smack",17,null],["Flame Wheel",35,60]]],
+  [641,"Tornadus",[["Bleakwind Storm",58,null,1]]],
+  [641,"Therian Tornadus",[["Bleakwind Storm",58,null,1]]],
   [661,"Fletchling",[["Aerial Ace",15,null]]],
   [662,"Fletchinder",[["Blaze Kick",32,null]]],
   [667,"Litleo",[["Hyper Voice",29,43],["Incinerate",32,46]]],
@@ -299,7 +306,7 @@ const changes = [
   [733,"Toucannon",[["Body Slam",32,null]]],
   [738,"Vikavolt",[["Thunderbolt",36,45]]],
   [739,"Crabrawler",[["Drain Punch",32,null]]],
-  [740,"Crabominable",[["Drain Punch",32,null]]],
+  [740,"Crabominable",[["Drain Punch",32,null],["Gigaton Hammer",54,null,1]]],
   [740,"Mega Crabominable",[["Drain Punch",32,null]]],
   [741,"Oricorio",[["Revelation Dance",29,40]]],
   [741,"Pom-pom Oricorio",[["Revelation Dance",29,40]]],
@@ -326,6 +333,10 @@ const changes = [
   [780,"Drampa",[["Hyper Voice",32,49]]],
   [780,"Mega Drampa",[["Hyper Voice",32,50]]],
   [781,"Dhelmise",[["Grassy Glide",33,null],["Phantom Force",37,47]]],
+  [800,"Necrozma",[["Photon Geyser",50,null,1]]],
+  [800,"Dusk Necrozma",[["Photon Geyser",50,null,1]]],
+  [800,"Dawn Necrozma",[["Photon Geyser",50,null,1]]],
+  [800,"Ultra Necrozma",[["Photon Geyser",50,null,1]]],
   [808,"Meltan",[["Flash Cannon",33,40]]],
   [813,"Scorbunny",[["Flame Charge",13,17]]],
   [822,"Corvisquire",[["Thief",20,null]]],
@@ -339,7 +350,7 @@ const changes = [
   [860,"Morgrem",[["Draining Kiss",17,null],["Snarl",22,null],["Dazzling Gleam",32,null]]],
   [863,"Perrserker",[["Knock Off",25,null]]],
   [864,"Cursola",[["Ominous Wind",16,null]]],
-  [865,"Sirfetch’d",[["Low Sweep",21,null]]],
+  [865,"Sirfetch’d",[["Low Sweep",21,null],["Meteor Assault",70,null,1]]],
   [866,"Mr. Rime",[["Freeze-Dry",35,44]]],
   [867,"Runerigus",[["Bulldoze",21,null]]],
   [869,"Alcremie",[["Mystical Fire",27,null]]],
@@ -359,9 +370,10 @@ const changes = [
   [884,"Gigantamax Duraludon",[["Dragon Breath",9,null],["Mirror Shot",15,null],["Flash Cannon",27,54],["Dragon Pulse",33,null],["Thunderbolt",39,null]]],
   [885,"Dreepy",[["Dragon Breath",16,null],["Sucker Punch",22,null],["Breaking Swipe",26,null],["Phantom Force",35,null],["Dragon Dance",42,null]]],
   [886,"Drakloak",[["Breaking Swipe",26,null],["Phantom Force",32,48]]],
+  [890,"Eternatus",[["Dynamax Cannon",56,null,1]]],
   [892,"Urshifu",[["Throat Chop",33,null]]],
   [892,"Gigantamax Single Strike Urshifu",[["Throat Chop",33,null]]],
-  [901,"Bloodmoon Ursaluna",[["Earth Power",32,48],["Tri Attack",37,null]]],
+  [901,"Bloodmoon Ursaluna",[["Earth Power",32,48],["Tri Attack",37,null],["Blood Moon",70,null,1]]],
   [903,"Sneasler",[["Low Sweep",34,null]]],
   [922,"Pawmo",[["Drain Punch",32,null]]],
   [923,"Pawmot",[["Thunder Punch",32,null],["Drain Punch",37,null]]],
@@ -373,6 +385,10 @@ const changes = [
   [940,"Wattrel",[["Volt Switch",20,36],["Air Slash",24,null]]],
   [948,"Toedscool",[["Giga Drain",24,44]]],
   [949,"Toedscruel",[["Earth Power",32,50]]],
+  [959,"Tinkaton",[["Gigaton Hammer",0,null,1]]],
+  [970,"Glimmora",[["Mortal Spin",0,null,1]]],
+  [970,"Mega Glimmora",[["Mortal Spin",0,null,1]]],
+  [979,"Annihilape",[["Rage Fist",35,64,1]]],
   [980,"Clodsire",[["Dig",32,null]]],
   [981,"Farigiraf",[["Hyper Voice",33,null]]],
   [999,"Gimmighoul",[["Ominous Wind",14,null],["Shadow Ball",36,null]]],
@@ -424,6 +440,9 @@ function card([number, species, moves]) {
     entries.append(row);
   }
   item.append(name, entries);
+  if (species === 'Maushold' && moves.some(([move]) => move === 'Population Bomb')) {
+    item.append(node('p', 'From level 46, the Move Reminder can also teach Maushold Population Bomb from Tandemaus’s learnset.'));
+  }
   return item;
 }
 
@@ -444,7 +463,8 @@ function search() {
   matches = [];
   for (const [number, species, moves] of changes) {
     const name = normalized(species);
-    const entries = moves.filter(([move, level, old]) => {
+    const entries = moves.filter(([move, level, old, latest]) => {
+      if (selected === 'latest' && !latest) return false;
       if (selected === 'added' && old !== null) return false;
       if (selected === 'earlier' && old === null) return false;
       const title = normalized(move);

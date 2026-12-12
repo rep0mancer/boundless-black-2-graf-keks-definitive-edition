@@ -1,3 +1,8 @@
+.save-note { color: var(--muted); font-size: .92rem; margin: -.25rem 0 1rem; }
+.save-note strong { color: var(--text); }
+#learnset-updates { padding-left: 1.3rem; margin-block: .65rem; }
+#learnset-updates li + li { margin-top: .2rem; }
+#learnset-updates li::marker { color: var(--accent); }
 .learnsets {
   margin: .85rem 0;
   border-block: 1px solid var(--line);

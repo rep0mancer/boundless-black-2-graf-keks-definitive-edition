@@ -2,17 +2,34 @@
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data. Thanks to [JwowSquared (Radical Red Pokédex)](https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js), [iriv24 (Emerald Imperium)](https://github.com/emeraldimperium/eidex), [the Elite Redux team](https://github.com/ForwardFeed/ER-nextdex), [Buffel Saft (Inclement Emerald)](https://github.com/BuffelSaft/pokeemerald), and [Skeli (Unbound)](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c) for the learnset references.
 
-This static site applies the English Definitive community patch v1.0.10.1 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
+This static site applies the English Definitive community patch v1.0.10.2 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
 
-To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.0.10 ROM. Select that file in the Definitive patcher. Back up your in-game save before switching builds.
+To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.0.10 ROM. Select that file in the Definitive patcher. Save in-game and back up your save file before switching builds. After patching, restart the game with the updated ROM and choose Continue on the title screen. Avoid loading an old emulator save state. It can show incorrect PP or outdated move data.
 
 | File | Expected value |
 | --- | --- |
 | Source ROM CRC32 | `244B8704` |
 | Source ROM SHA-256 | `0461a6c1d68633d9dbe8fc842134d6373cb6221999abfd9881f084dfb1c0d9fc` |
-| Patched ROM CRC32 | `E33976A5` |
-| Patched ROM SHA-256 | `880a954889a9a149aff9eed8f7706036ccdaeee49aff55ac0cea728762609f87` |
-| Bundled patch SHA-256 | `57cc0b5bb33ab22b752835be0c064eafa316ad024860f3f1030b3669190df3ff` |
+| Patched ROM CRC32 | `A946D64B` |
+| Patched ROM SHA-256 | `aecd91f09cb8963df322f38682db2798a35a48b27bde40b04278ebd06bdb9048` |
+| Bundled patch SHA-256 | `467f0ab10b44a65701fe823cab1b185a1851cf01e14ded1317c2ec558cbe65d6` |
+
+## Community patch v1.0.10.2
+
+This update adds 9 moves, bringing the total to 111 extra moves compared with the official v1.0.10 release. Another 35 moves on our list are still unavailable.
+
+- **Tinkaton** learns Gigaton Hammer on evolution. Crabominable learns it at level 54.
+- **Necrozma** learns Photon Geyser at level 50.
+- **Tornadus** learns Bleakwind Storm at level 58.
+- **Bloodmoon Ursaluna** learns Blood Moon at level 70.
+- **Eternatus** learns Dynamax Cannon at level 56. There are no Dynamax targets in this game.
+- **Sirfetch’d** learns Meteor Assault at level 70.
+- **Glimmora** learns Mortal Spin on evolution.
+- **Tauros** learns Raging Bull at level 35.
+- **Ninjask** learns Sonic Slash at level 54.
+- **Primeape and Annihilape** now learn Rage Fist at level 35, down from level 64.
+
+Open **Search all 576 learnset changes** to look up a Pokémon, move, or National Pokédex number. Select **Changes in v1.0.10.2** to see just the 20 entries in this release. Since Definitive v1.0.10, the updates have added 470 level-up entries and moved 106 to earlier levels across 396 learnsets for 330 species. No Pokémon loses a move. Some moves taught by TM or tutor in the reference games now have level-up entries chosen for Boundless.
 
 ## Community patch v1.0.10.1
 
@@ -25,8 +42,6 @@ Population Bomb and Bitter Malice bring the total to 102 added moves. We’ve up
 - **Duraludon** learns Dragon Breath at level 9, Mirror Shot at level 15, Flash Cannon at level 27, Dragon Pulse at level 33, and Thunderbolt at level 39.
 
 Population Bomb hits up to ten times and stops at the first miss. Bitter Malice uses its [Generation IX effect](https://pokemondb.net/move/bitter-malice). It has 75 base power and lowers the target’s Attack by one stage.
-
-Open **Search all 556 learnset changes** in the patcher to find a Pokémon, move, or National Pokédex number. Compared with Definitive v1.0.10, the updated learnsets add 452 level-up entries and move 104 to earlier levels. No Pokémon loses a move. Some moves taught by TM or tutor in the reference games now have level-up entries chosen for Boundless.
 
 ## Moves added in v1.0.10
 
@@ -49,7 +64,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 
 ## GitHub Pages
 
-Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.1.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.2.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Showcase assets
 

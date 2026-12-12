@@ -2,7 +2,7 @@
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data. Thanks to [JwowSquared (Radical Red Pokédex)](https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js), [iriv24 (Emerald Imperium)](https://github.com/emeraldimperium/eidex), [the Elite Redux team](https://github.com/ForwardFeed/ER-nextdex), [Buffel Saft (Inclement Emerald)](https://github.com/BuffelSaft/pokeemerald), and [Skeli (Unbound)](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c) for the learnset references.
 
-This static site applies the English Definitive community patch v1.0.10.6 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
+This static site applies the English Definitive community patch v1.0.10.7 to a clean copy of the official English Boundless Black 2 v1.0.10 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
 
 To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.0.10 ROM. Select that file in the Definitive patcher. Save in-game and back up your save file before switching builds. After patching, restart the game with the updated ROM and choose Continue on the title screen. Avoid loading an old emulator save state. It can show incorrect PP or outdated move data.
 
@@ -10,9 +10,15 @@ To update from an older version, first use [the original patcher](https://magick
 | --- | --- |
 | Source ROM CRC32 | `244B8704` |
 | Source ROM SHA-256 | `0461a6c1d68633d9dbe8fc842134d6373cb6221999abfd9881f084dfb1c0d9fc` |
-| Patched ROM CRC32 | `CD915E8E` |
-| Patched ROM SHA-256 | `4b68898b53b0ec4671575506be25415777a0a39d82618477a99e545ade1747c4` |
-| Bundled patch SHA-256 | `a2de1f46312863aa30a18eab46cc598fe0dd1cda9417e79144d956d09d8dad27` |
+| Patched ROM CRC32 | `5E71D0DF` |
+| Patched ROM SHA-256 | `ec7ca780c3a9d902aacc67ebce1f211e59277ee72cce6e89246fe1fc42f500b3` |
+| Bundled patch SHA-256 | `1771d4250e4e8380d2ee10b35fcaff452d2a28c40a571a1615d712d4394256a0` |
+
+## Community patch v1.0.10.7
+
+All 24 looks now appear on your Trainer Card and in the throwing animation when you send out a Pokémon. Eight looks use native throws and 16 use adaptations of the in-game poses. Thanks to [DS Pokémon Hacking](https://ds-pokemon-hacking.github.io/docs/generation-v/resources/sprite_locations/b2w2-sprite_locations/) for documenting sprite locations. Select Original at the stylist to restore your usual trainer.
+
+Ask the nature and Ability attendant at any Pokémon Center to change a party Pokémon’s Ball for free. You keep the Ball. The game remembers Balls in your Bag and any you obtain from now on. If you used your last one before updating, you’ll need to get another. The change updates the Ball stored on the Pokémon. Save in-game to keep it and your Ball history.
 
 ## Community patch v1.0.10.6
 
@@ -99,7 +105,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 
 ## GitHub Pages
 
-Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.6.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.7.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Showcase assets
 

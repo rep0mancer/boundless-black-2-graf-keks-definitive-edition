@@ -2,8 +2,8 @@ const release = {
   sourceSize: 536870912,
   targetSize: 536870912,
   sourceCrc: 0x244b8704,
-  targetCrc: 0x791b5bd5,
-  patchSha: 'c570bf0dc3a5033659c7698eac26b17af74c5364e60a9bc535625f796576e353',
+  targetCrc: 0xe33976a5,
+  patchSha: '57cc0b5bb33ab22b752835be0c064eafa316ad024860f3f1030b3669190df3ff',
 };
 const blockSize = 4 * 1024 * 1024;
 const outputPrefix = 'bb2-definitive-output-';
@@ -41,7 +41,7 @@ async function checkRom(file, signal) {
   }
   const crc = finishCrc(state);
   if (crc === release.targetCrc) throw new Error('This ROM already has the Definitive patch. Select the clean English v1.0.10 ROM.');
-  if ([0x67dc8c0c, 0xac6506fc, 0xad3c1924, 0xaf686e89, 0x477667dd].includes(crc)) throw new Error('This is an earlier Definitive Edition. Select the clean English v1.0.10 ROM to build the updated edition.');
+  if ([0x67dc8c0c, 0xac6506fc, 0xad3c1924, 0xaf686e89, 0x477667dd, 0x791b5bd5].includes(crc)) throw new Error('This is an earlier Definitive Edition. Select the clean English v1.0.10 ROM to build the updated edition.');
   if (crc === 0x362b6cc1) throw new Error('You selected Boundless Black 2 v1.0.9. Use the original patcher below to create a clean English v1.0.10 ROM first.');
   if (crc !== release.sourceCrc) {
     throw new Error(`Wrong source ROM (CRC32 ${hex(crc)}). Use clean English Boundless Black 2 v1.0.10 (CRC32 ${hex(release.sourceCrc)}).`);
@@ -49,7 +49,7 @@ async function checkRom(file, signal) {
 }
 
 async function fetchPatch(signal) {
-  const url = new URL('./assets/definitive-v1.0.10.bps', self.location.href);
+  const url = new URL('./assets/definitive-v1.0.10.1.bps', self.location.href);
   url.searchParams.set('v', release.patchSha.slice(0, 12));
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('The Definitive patch could not be downloaded. Try again.');

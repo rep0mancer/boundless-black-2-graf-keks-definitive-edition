@@ -7,23 +7,61 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Boundless Black 2 - Background_Border_33 Definitive Edition</title>
   <link rel="stylesheet" href="styles.css?v=background-countdown">
-  <script type="module" src="app.js?v=791b5bd5"></script>
+  <link rel="stylesheet" href="learnsets.css?v=66f7436ae2ba">
+  <script type="module" src="learnsets.js?v=286a576d9370"></script>
+  <script type="module" src="app.js?v=e33976a5"></script>
   <script type="module" src="battle-gallery.js?v=ac6506fc"></script>
 </head>
 <body>
   <main class="layout">
     <header class="intro">
-      <p class="version">COMMUNITY EDITION <span>v1.0.10 · ENGLISH</span></p>
+      <p class="version">COMMUNITY EDITION <span>v1.0.10.1 · ENGLISH</span></p>
       <h1>Boundless Black 2<span>Background_Border_33 Definitive Edition</span></h1>
-      <p class="subtitle">Apply the Definitive patch to your clean English Boundless Black 2 v1.0.10 ROM. The entire process runs on your device.</p>
+      <p class="subtitle">Use a clean English Boundless Black 2 v1.0.10 ROM from the official patcher to build Definitive Edition v1.0.10.1. The entire process runs on your device.</p>
       <p class="credits">Thank you, <a href="https://magickappy.github.io/boundless-black-2/">magickappy</a>, for creating Boundless Black 2 and for the work that made this community edition possible. <a href="https://magickappy.github.io/boundless-black-2/credits/">Original project credits</a></p>
     </header>
 
     <section class="panel background-update" aria-labelledby="update-heading">
       <h2 id="update-heading">What’s new</h2>
-      <p><strong>Patch v1.0.10</strong> · <time datetime="2026-12-12T01:44:00+01:00">12 December 2026, 01:44 CET</time></p>
-      <p>Purify, Jungle Healing, Dire Claw, and Triple Arrows bring the total to <strong>100 added moves</strong>. Matcha Gotcha now hits both opponents in Double Battles.</p>
-      <p>Back up your in-game save before updating. Always start with a clean English v1.0.10 ROM.</p>
+      <p><strong>Community patch v1.0.10.1</strong> · <time datetime="2026-12-12T02:59:00+01:00">12 December 2026, 02:59 CET</time></p>
+      <p>Population Bomb and Bitter Malice bring the total to 102 added moves. We’ve updated 381 learnsets across 322 species, including alternate forms.</p>
+      <ul id="learnset-updates">
+        <li><strong>Maushold</strong> learns Population Bomb at level 53. From level 46, the Move Reminder can also teach it Population Bomb from Tandemaus’s learnset.</li>
+        <li><strong>Tandemaus</strong> learns Population Bomb at level 46.</li>
+        <li><strong>Hisuian Zorua</strong> learns Swift at level 15 and Bitter Malice at level 24.</li>
+        <li><strong>Hisuian Zoroark</strong> learns Bitter Malice on evolution, Swift at level 15, and Hyper Voice at level 32.</li>
+        <li><strong>Duraludon</strong> learns Dragon Breath at level 9, Mirror Shot at level 15, Flash Cannon at level 27, Dragon Pulse at level 33, and Thunderbolt at level 39.</li>
+      </ul>
+      <details class="learnsets" id="learnsets">
+        <summary>Search all 556 learnset changes</summary>
+        <p>Compared with Definitive v1.0.10, this update adds 452 level-up entries and moves 104 to earlier levels. No Pokémon loses a move. We chose the levels for Boundless, including for some moves taught by TM or tutor in the reference games.</p>
+        <div class="learnset-tools">
+          <label for="learnset-query">Pokémon, move or National Dex number
+            <input id="learnset-query" type="search" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Duraludon, Flash Cannon or #884">
+          </label>
+          <label for="learnset-filter">Show
+            <select id="learnset-filter">
+              <option value="all">All changes</option>
+              <option value="added">New to the learnset</option>
+              <option value="earlier">Learned earlier</option>
+            </select>
+          </label>
+        </div>
+        <div class="learnset-count">
+          <p id="learnset-count" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" class="secondary" id="learnset-reset" hidden>Clear</button>
+        </div>
+        <ul class="learnset-list" id="learnset-list"></ul>
+        <div class="learnset-navigation">
+          <div id="learnset-paging">
+            <button type="button" class="secondary" id="learnset-back" aria-label="Previous results">Back</button>
+            <span id="learnset-page"></span>
+            <button type="button" class="secondary" id="learnset-next" aria-label="Next results">Next</button>
+          </div>
+          <button type="button" class="secondary" id="learnset-close">Close list</button>
+        </div>
+      </details>
+      <p>Back up your in-game save before updating. For every update, use a fresh copy of the clean English v1.0.10 ROM. Earlier Definitive builds won’t work as input.</p>
       <p>3D backgrounds are on by default. Some scenes still have awkward Pokémon placement or uneven scenery. For classic backgrounds, set <strong>Options → 3D Backdrops</strong> to <strong>Off</strong> and save your game.</p>
     </section>
 
@@ -43,7 +81,7 @@
       </div>
       <dl class="checksums">
         <div><dt id="base-checksum">Required source CRC32</dt><dd><code>244B8704</code></dd></div>
-        <div><dt>Patched ROM CRC32</dt><dd><code>791B5BD5</code></dd></div>
+        <div><dt>Patched ROM CRC32</dt><dd><code>E33976A5</code></dd></div>
       </dl>
     </section>
 
@@ -102,7 +140,7 @@
         <li class="feature-card">
           <a class="screen" href="assets/screenshots/shopping-mall-nine.png"><img src="assets/screenshots/shopping-mall-nine.png" loading="lazy" width="256" height="192" alt="Shopping Mall Nine TM list with Triple Axel selected and its English description below."></a>
           <div class="feature-copy">
-            <h3>100 new moves</h3>
+            <h3>102 new moves</h3>
             <p>Pyukumuku learns Purify at level 21. Zarude can relearn Jungle Healing at the Move Reminder. Six extra TMs are available at Shopping Mall Nine.</p>
           </div>
         </li>
@@ -123,7 +161,8 @@
       </ul>
     </section>
     <footer>
-      <p>Community add-on by <a href="https://www.reddit.com/user/Background_Border_33/">u/Background_Border_33</a>. Thanks to <a href="https://www.pokecommunity.com/threads/437688/">soupercell and the Radical Red team</a> for Radical Red 4.1, the source for the move data.</p>
+      <p>Community add-on by <a href="https://www.reddit.com/user/Background_Border_33/">u/Background_Border_33</a>. Thanks to <a href="https://www.pokecommunity.com/threads/437688/">soupercell and the Radical Red team</a> for the Radical Red 4.1 move data.</p>
+      <p id="learnset-credits">Thanks to <a href="https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js">JwowSquared (Radical Red Pokédex)</a>, <a href="https://github.com/emeraldimperium/eidex">iriv24 (Emerald Imperium)</a>, <a href="https://github.com/ForwardFeed/ER-nextdex">the Elite Redux team</a>, <a href="https://github.com/BuffelSaft/pokeemerald">Buffel Saft (Inclement Emerald)</a>, and <a href="https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c">Skeli (Unbound)</a> for the learnset references.</p>
       <p>Unofficial fan-made add-on. Original Pokémon game content and trademarks belong to their respective rights holders, including Nintendo, Creatures Inc., and GAME FREAK inc. This site provides a patch for use with your own copy of the game. <a href="https://www.pokemon.com/us/legal/">Official Pokémon legal information</a></p>
     </footer>
   </main>

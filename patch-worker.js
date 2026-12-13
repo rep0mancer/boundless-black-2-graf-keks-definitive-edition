@@ -2,8 +2,8 @@ const release = {
   sourceSize: 536870912,
   targetSize: 536870912,
   sourceCrc: 0xedd59d15,
-  targetCrc: 0x84807d08,
-  patchSha: '211d3a4e569f56f75b153c24684d1df156134215265c3f064169ebab3f01f8f4',
+  targetCrc: 0xe068889c,
+  patchSha: '10487f0775bff8704a258f6f80765e70ba0a0560f82e06a8a2cffcbd2ee13c0d',
 };
 const blockSize = 4 * 1024 * 1024;
 const outputPrefix = 'bb2-definitive-output-';
@@ -41,7 +41,7 @@ async function checkRom(file, signal) {
   }
   const crc = finishCrc(state);
   if (crc === release.targetCrc) throw new Error('This ROM already has the Definitive patch. Select the clean English v1.1.0 ROM.');
-  if ([0x4c233ccd, 0x4b6f09c4, 0x67dc8c0c, 0xac6506fc, 0xad3c1924, 0xaf686e89, 0x477667dd, 0x791b5bd5, 0xe33976a5, 0xa946d64b, 0x2b939a50, 0x1a050d6d, 0x9be12de0, 0xcd915e8e, 0x5e71d0df, 0x8439c6f9, 0x38a81322].includes(crc)) throw new Error('This is an earlier Definitive Edition. Select the clean English v1.1.0 ROM to build the updated edition.');
+  if ([0x84807d08, 0x4c233ccd, 0x4b6f09c4, 0x67dc8c0c, 0xac6506fc, 0xad3c1924, 0xaf686e89, 0x477667dd, 0x791b5bd5, 0xe33976a5, 0xa946d64b, 0x2b939a50, 0x1a050d6d, 0x9be12de0, 0xcd915e8e, 0x5e71d0df, 0x8439c6f9, 0x38a81322].includes(crc)) throw new Error('This is an earlier Definitive Edition. Select the clean English v1.1.0 ROM to build the updated edition.');
   if (crc === 0x244b8704) throw new Error('You selected Boundless Black 2 v1.0.10. Use the original patcher below to create a clean English v1.1.0 ROM first.');
   if (crc === 0x362b6cc1) throw new Error('You selected Boundless Black 2 v1.0.9. Use the original patcher below to create a clean English v1.1.0 ROM first.');
   if (crc !== release.sourceCrc) {
@@ -50,7 +50,7 @@ async function checkRom(file, signal) {
 }
 
 async function fetchPatch(signal) {
-  const url = new URL('./assets/definitive-v1.1.0.2.bps', self.location.href);
+  const url = new URL('./assets/definitive-v1.1.0.3.bps', self.location.href);
   url.searchParams.set('v', release.patchSha.slice(0, 12));
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('The Definitive patch could not be downloaded. Try again.');

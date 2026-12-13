@@ -2,7 +2,7 @@
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data. Thanks to [JwowSquared (Radical Red Pokédex)](https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js), [iriv24 (Emerald Imperium)](https://github.com/emeraldimperium/eidex), [the Elite Redux team](https://github.com/ForwardFeed/ER-nextdex), [Buffel Saft (Inclement Emerald)](https://github.com/BuffelSaft/pokeemerald), and [Skeli (Unbound)](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c) for the learnset references.
 
-This static site applies the English Definitive community patch v1.1.0.2 to a clean copy of the official English Boundless Black 2 v1.1.0 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
+This static site applies the English Definitive community patch v1.1.0.3 to a clean copy of the official English Boundless Black 2 v1.1.0 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
 
 To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.1.0 ROM. Select that file in the Definitive patcher. Save in-game and back up your save file before switching builds. After patching, restart the game with the updated ROM and choose Continue on the title screen. Avoid loading an old emulator save state. It can show incorrect PP or outdated move data.
 
@@ -10,9 +10,13 @@ To update from an older version, first use [the original patcher](https://magick
 | --- | --- |
 | Source ROM CRC32 | `EDD59D15` |
 | Source ROM SHA-256 | `de9de7d5d0bb6acd1e6fd7275b88ee84957cb1e9b2f87acb7f5b4c5813864949` |
-| Patched ROM CRC32 | `84807D08` |
-| Patched ROM SHA-256 | `e64818bdad0bd3420758b99d2e4fe160a2e5a65f7d6bbad3894e5cc53b50d646` |
-| Bundled patch SHA-256 | `211d3a4e569f56f75b153c24684d1df156134215265c3f064169ebab3f01f8f4` |
+| Patched ROM CRC32 | `E068889C` |
+| Patched ROM SHA-256 | `341e389458d4dd284ce1a0b92819859ea340bf6ac3afcb46cc67dd6d573dbf2e` |
+| Bundled patch SHA-256 | `10487f0775bff8704a258f6f80765e70ba0a0560f82e06a8a2cffcbd2ee13c0d` |
+
+## Community patch v1.1.0.3
+
+The battle against Hugh near the Victory Road exit could crash when he sent out Bouffalant after Unfezant. We fixed the crash and played through the entire fight with both classic and 3D backgrounds.
 
 ## Community patch v1.1.0.2
 

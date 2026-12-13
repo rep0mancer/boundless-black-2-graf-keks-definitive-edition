@@ -94,3 +94,7 @@
   background-size: .35rem .35rem;
   background-position: calc(100% - 1rem) 53%, calc(100% - .65rem) 53%;
 }
+
+.learnset-list ul li { flex-wrap: wrap; }
+.learnset-list ul li span:first-child { margin-right: auto; overflow-wrap: anywhere; }
+.learnset-list small { color: var(--muted); min-width: 2rem; }

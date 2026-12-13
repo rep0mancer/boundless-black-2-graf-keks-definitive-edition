@@ -2,7 +2,7 @@
 
 Thank you to [magickappy](https://magickappy.github.io/boundless-black-2/) for creating Boundless Black 2. See the [original project credits](https://magickappy.github.io/boundless-black-2/credits/) for the contributors behind the base hack. Thanks also to [soupercell and the Radical Red team](https://www.pokecommunity.com/threads/437688/) for the 4.1 move data. Thanks to [JwowSquared (Radical Red Pokédex)](https://github.com/JwowSquared/Radical-Red-Pokedex/blob/488a0918194d567b5f7b02c396118d51fb9c81ce/data.js), [iriv24 (Emerald Imperium)](https://github.com/emeraldimperium/eidex), [the Elite Redux team](https://github.com/ForwardFeed/ER-nextdex), [Buffel Saft (Inclement Emerald)](https://github.com/BuffelSaft/pokeemerald), and [Skeli (Unbound)](https://github.com/Skeli789/Dynamic-Pokemon-Expansion/blob/fe058e0e3ac23cf968cf950de43332135bc1549d/src/Learnsets.c) for the learnset references.
 
-This static site applies the English Definitive community patch v1.1.0.4 to a clean copy of the official English Boundless Black 2 v1.1.0 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
+This static site applies the English Definitive community patch v1.1.0.5 to a clean copy of the official English Boundless Black 2 v1.1.0 ROM. The page checks the source size and CRC32, verifies the bundled patch SHA-256 and BPS footer, then checks the output CRC32 before enabling the download. The page fetches the bundled BPS and processes the selected ROM in a web worker on the device. Where supported, the worker stages output in browser-managed local storage to avoid keeping the entire output in memory. If that temporary file fails partway through, the worker discards it and reapplies the verified patch in memory before checking the output again.
 
 To update from an older version, first use [the original patcher](https://magickappy.github.io/boundless-black-2/download/) to build a clean English v1.1.0 ROM. Select that file in the Definitive patcher. Save in-game and back up your save file before switching builds. After patching, restart the game with the updated ROM and choose Continue on the title screen. Avoid loading an old emulator save state. It can show incorrect PP or outdated move data.
 
@@ -10,9 +10,13 @@ To update from an older version, first use [the original patcher](https://magick
 | --- | --- |
 | Source ROM CRC32 | `EDD59D15` |
 | Source ROM SHA-256 | `de9de7d5d0bb6acd1e6fd7275b88ee84957cb1e9b2f87acb7f5b4c5813864949` |
-| Patched ROM CRC32 | `CA26CE43` |
-| Patched ROM SHA-256 | `d2deb3abbaf71e9bc6963184d986a7d1337e2f0dc29b96e86d599b30cb600e0e` |
-| Bundled patch SHA-256 | `72868d964e871002420c003d7f2a42b274999f3ae166dede8778d3f576465b07` |
+| Patched ROM CRC32 | `7374B69C` |
+| Patched ROM SHA-256 | `2c3eb84b9dac6bbf91be703f2055f5b234d55f6cdbef7b9535363255370c6a71` |
+| Bundled patch SHA-256 | `0347045f0062189df027b7f39ac77c100cc0f408d3a2de1fc1b69d69bab0209e` |
+
+## Community patch v1.1.0.5
+
+On melonDS with JIT enabled, the next battle could freeze if you had already battled and then saved from the X menu. This update fixes that transition with both classic and 3D backgrounds. Tested with the ARM64 JIT on macOS. Confirmation on the AYN Thor running Android is still pending.
 
 ## Community patch v1.1.0.4
 
@@ -137,7 +141,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 
 ## GitHub Pages
 
-Place the site files, including `.nojekyll` and `assets/definitive-v1.0.10.10.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Place the site files, including `.nojekyll` and `assets/definitive-v1.1.0.5.bps`, at the root of a dedicated repository or in its `/docs` folder. Choose **Settings → Pages → Deploy from a branch**, then select the matching branch and folder. Relative asset URLs also work under `https://OWNER.github.io/REPOSITORY/`. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Showcase assets
 
